@@ -1175,6 +1175,30 @@
     color: var(--amber);
     background: linear-gradient(180deg, #222426 0%, #191b1d 100%);
   }
+  .view-seg button { min-width: 30px; }
+  .view-seg button.active { cursor: default; }
+  #resumeChip {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 9999;
+    max-width: calc(100vw - 24px);
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--amber);
+    color: #141516;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 14px var(--amber-glow);
+    animation: resumePulse 1.6s ease-in-out infinite;
+  }
+  @keyframes resumePulse { 50% { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 26px var(--amber-glow); } }
+  @media (prefers-reduced-motion: reduce) { #resumeChip { animation: none; } }
   .mini-bank button.swatch {
     min-width: 24px;
     padding: 0;
@@ -2391,7 +2415,10 @@
       </div>
       <div class="mini-bank">
         <button id="flipChassisBtn" data-i18n="btn.flip" data-i18n-title="tip.flip">背部 ↻</button>
-        <button id="open3dBtn" data-i18n-title="tip.3d">3D ↗</button>
+      </div>
+      <div class="mini-bank view-seg" id="viewSeg" role="group" data-i18n-aria="view.label">
+        <button class="active" aria-pressed="true" data-i18n-title="tip.2d">2D</button>
+        <button id="open3dBtn" aria-pressed="false" data-i18n-title="tip.3d">3D</button>
       </div>
     </div>
   </div>
@@ -2860,9 +2887,9 @@
       'cap.2': '<kbd>拖拽 / 滚轮</kbd> 拧旋钮、推推子',
       'cap.3': '<kbd>拖动磁带盘</kbd> 用手搓带变速',
       'cap.4': '<kbd>1–4</kbd> 切换和弦', 'cap.piano': '<kbd>A–K</kbd> 弹琴（展开琴键后 W/E/T 弹黑键）· <kbd>Z</kbd> 撤销叠录',
-      'cap.5': '<kbd>T</kbd> 换主题　<kbd>L</kbd> 换语言',
+      'cap.5': '<kbd>T</kbd> 换主题　<kbd>L</kbd> 换语言　<kbd>X</kbd> 切换 3D',
       'group.source': '音源', 'src.load': '上带文件', 'src.demo': '示范磁带', 'src.micrec': '麦克风录带', 'src.micstop': '停止录带', 'src.overdub': '叠录 SOS', 'src.live': '监听拾音', 'tip.micrec': '用麦克风把你的声音直接录进旋转磁带盘（快捷键 R），录完立即循环播放并可搓碟/变速', 'tip.overdub': '开启磁带叠录模式（Sound-on-Sound）：在现有磁带音乐或录音上一层层叠加新声音，老声音按 85% 磁带老化衰减', 'lcd.empty': '拖入音频或点示范磁带', 'group.stutter': '切片', 'group.iso': '杀频', 'iso.low': '低频', 'iso.mid': '中频', 'iso.high': '高频', 'rec.idle': '转录 WAV', 'rec.active': '录音导出', 'rec.video': '动态卡片 🎬', 'rec.vactive': '生成视频...', 'stt.undo': '撤销 ↩', 'stt.share': '配方 🔗', 'stt.shared': '已复制配方!', 'tip.recvideo': '实时捕获当前旋转磁带与示波器生成 10 秒动态有声视频卡片，可直接分享社交平台', 'tip.undo': '撤销上一次磁带叠录（快捷键 Z），恢复叠录前的声音', 'tip.share': '将当前 4 轨推子、4 颗旋钮、和弦与机壳主题生成配方链接复制到剪贴板', 'tip.load': '选择本地 MP3/WAV/FLAC 音频装入磁带盘', 'tip.demo': '生成一段内置 Lo-Fi 鼓点与电钢琴磁带环', 'tip.live': '开启麦克风或系统音频输入，实时驱动指针与磁带效果', 'tip.drop': '直接把电脑里的音乐文件拖到上方磁带仓即可上带', 'tip.stutter': '按住（或按 Q/W/E）按当前 BPM 节拍循环鬼畜切片', 'tip.rec': '把当前合成台输出实时录制并下载为立体声 WAV 文件', 'lang.label': '界面语言', 'theme.label': '机壳主题',
-      'theme.ivory': '象牙机壳', 'theme.graphite': '石墨', 'theme.braun': '博朗白', 'theme.cobalt': '钴蓝', 'theme.xray': '透明探索版 (PCB)', 'btn.flip': '背面 ↻', 'tip.3d': '打开可旋转的 3D 实体版控制台', 'btn.front': '◀ 返回正面', 'tip.flip': '180° 翻转机壳至背面磁带收藏架与跳线矩阵（快捷键 Tab 或点击四角螺丝）', 'stt.piano': '🎹 琴键', 'tip.piano': '展开/收起触摸屏 13 键合成器键盘（支持手指滑动连奏与磁带叠录）', 'rear.title': '背面磁带收藏架与模块化跳线矩阵', 'rear.vault': '07 // 六槽磁带收藏柜（点击可保存或换带）', 'rear.vault.hint': '断电持久保存', 'rear.patch': '08 // 模块化跳线矩阵（点击插拔调制线）', 'rear.patch.hint': '实时声学调制', 'rear.timer': '09 // 双电子管阴极仓与专注睡眠定时', 'rear.timer.sub': '专注倒计时自动停机 (POMODORO)', 'rear.modem': '10 // 声波调制解调器 (FSK MODEM) 与实体 MIDI 接口', 'rear.modem.sub': '将当前配方编码为复古 Modem 声波信号发射', 'rear.midi.sub': '插入实体 MIDI 键盘/旋钮自动接管推子', 'midi.enable': '点击启用 MIDI', 'lcd.micdenied': '麦克风被拒绝', 'stt.micdenied': '麦克风权限被拒绝 // 请在浏览器地址栏的网站设置中允许麦克风，然后再试一次', 'rear.beam': '声波传带 📡', 'patch.1': '01 · 音量包络 → 滤波截止频率', 'patch.2': '02 · 磁带抖晃 → 立体声漂移', 'patch.3': '03 · 低频啸鸣 → 电子管过载', 'patch.4': '04 · 和弦人声 → 雨声闪避压缩', 'cas.load': '装填 ▲', 'cas.save': '存入 ●', 'cas.empty': '空白磁带槽', 'mob.pwr': '⚡ 电源', 'mob.demo': '🎵 示范带', 'mob.rec': '🎙️ 录带', 'mob.rev': '◀ 倒放', 'mob.tab.mix': '🎚️ 混音/旋钮', 'mob.tab.tape': '📼 录带/特效', 'mob.tab.keys': '🎹 琴键/走带', 'mob.tab.all': '🗂️ 全景',
+      'theme.ivory': '象牙机壳', 'theme.graphite': '石墨', 'theme.braun': '博朗白', 'theme.cobalt': '钴蓝', 'theme.xray': '透明探索版 (PCB)', 'btn.flip': '背面 ↻', 'tip.3d': '切换到可旋转的 3D 实体版（快捷键 X，推子、旋钮、和弦与走带状态会保留）', 'tip.2d': '当前为 2D 面板', 'view.label': '2D / 3D 视图切换', 'resume': '▶ 已带入上次状态 · 点击任意处继续出声', 'btn.front': '◀ 返回正面', 'tip.flip': '180° 翻转机壳至背面磁带收藏架与跳线矩阵（快捷键 Tab 或点击四角螺丝）', 'stt.piano': '🎹 琴键', 'tip.piano': '展开/收起触摸屏 13 键合成器键盘（支持手指滑动连奏与磁带叠录）', 'rear.title': '背面磁带收藏架与模块化跳线矩阵', 'rear.vault': '07 // 六槽磁带收藏柜（点击可保存或换带）', 'rear.vault.hint': '断电持久保存', 'rear.patch': '08 // 模块化跳线矩阵（点击插拔调制线）', 'rear.patch.hint': '实时声学调制', 'rear.timer': '09 // 双电子管阴极仓与专注睡眠定时', 'rear.timer.sub': '专注倒计时自动停机 (POMODORO)', 'rear.modem': '10 // 声波调制解调器 (FSK MODEM) 与实体 MIDI 接口', 'rear.modem.sub': '将当前配方编码为复古 Modem 声波信号发射', 'rear.midi.sub': '插入实体 MIDI 键盘/旋钮自动接管推子', 'midi.enable': '点击启用 MIDI', 'lcd.micdenied': '麦克风被拒绝', 'stt.micdenied': '麦克风权限被拒绝 // 请在浏览器地址栏的网站设置中允许麦克风，然后再试一次', 'rear.beam': '声波传带 📡', 'patch.1': '01 · 音量包络 → 滤波截止频率', 'patch.2': '02 · 磁带抖晃 → 立体声漂移', 'patch.3': '03 · 低频啸鸣 → 电子管过载', 'patch.4': '04 · 和弦人声 → 雨声闪避压缩', 'cas.load': '装填 ▲', 'cas.save': '存入 ●', 'cas.empty': '空白磁带槽', 'mob.pwr': '⚡ 电源', 'mob.demo': '🎵 示范带', 'mob.rec': '🎙️ 录带', 'mob.rev': '◀ 倒放', 'mob.tab.mix': '🎚️ 混音/旋钮', 'mob.tab.tape': '📼 录带/特效', 'mob.tab.keys': '🎹 琴键/走带', 'mob.tab.all': '🗂️ 全景',
     },
     en: {
       'doc.title': 'TP-04 Field Console',
@@ -2896,9 +2923,9 @@
       'cap.2': '<kbd>DRAG / WHEEL</kbd> turn knobs, move faders',
       'cap.3': '<kbd>DRAG REELS</kbd> scrub the tape by hand',
       'cap.4': '<kbd>1–4</kbd> change chord', 'cap.piano': '<kbd>A–K</kbd> play synth piano (W/E/T once KEYS is open) · <kbd>Z</kbd> undo overdub',
-      'cap.5': '<kbd>T</kbd> theme　<kbd>L</kbd> language',
+      'cap.5': '<kbd>T</kbd> theme　<kbd>L</kbd> language　<kbd>X</kbd> 3D view',
       'group.source': 'TAPE IN', 'src.load': 'LOAD MP3', 'src.demo': 'DEMO TAPE', 'src.micrec': 'MIC → TAPE', 'src.micstop': 'STOP TAPE', 'src.overdub': 'OVERDUB', 'src.live': 'MONITOR', 'tip.micrec': 'Record your microphone directly onto the spinning magnetic tape loop (Shortcut: R) to scrub, pitch-shift or stutter your own voice', 'tip.overdub': 'Sound-on-Sound Overdub: layer live microphone audio directly onto the existing rotating tape loop with 85% vintage tape decay', 'lcd.empty': 'DROP AUDIO ON REELS', 'group.stutter': 'LOOP', 'group.iso': 'ISOLATOR', 'iso.low': 'LOW', 'iso.mid': 'MID', 'iso.high': 'HIGH', 'rec.idle': 'REC WAV', 'rec.active': 'STOP & SAVE', 'rec.video': 'CARD 🎬', 'rec.vactive': 'RECORDING...', 'stt.undo': 'UNDO ↩', 'stt.share': 'SHARE 🔗', 'stt.shared': 'LINK COPIED!', 'tip.recvideo': 'Record an 8-second animated tape postcard with live audio & reels for Instagram / X / TikTok', 'tip.undo': 'Undo last tape overdub layer (Shortcut: Z)', 'tip.share': 'Copy unique sound patch URL with current faders, knobs & chord', 'tip.load': 'Load a local MP3/WAV/FLAC file onto the tape reels', 'tip.demo': 'Load built-in procedural Lo-Fi drum & Rhodes tape loop', 'tip.live': 'Route live microphone / loopback audio through the tape deck', 'tip.drop': 'Drag and drop any audio file onto the tape transport bay', 'tip.stutter': 'Hold (or press Q/W/E) for beat-synced tape stutter roll', 'tip.rec': 'Record master output and export a stereo 16-bit WAV file', 'lang.label': 'Interface language', 'theme.label': 'Chassis theme',
-      'theme.ivory': 'Ivory', 'theme.graphite': 'Graphite', 'theme.braun': 'Braun White', 'theme.cobalt': 'Cobalt', 'theme.xray': 'Clear PCB (X-Ray)', 'btn.flip': 'REAR ↻', 'tip.3d': 'Open the orbitable 3D hardware version', 'btn.front': '◀ FRONT PANEL', 'tip.flip': 'Flip chassis 180° to Rear Cassette Vault & Modular Patchbay (Shortcut: Tab or tap corner screws)', 'stt.piano': '🎹 KEYS', 'tip.piano': 'Toggle touch-friendly 13-key chromatic synth ribbon', 'rear.title': 'MAGNETIC CASSETTE VAULT & MODULAR PATCH MATRIX', 'rear.vault': '07 // 6-SLOT MAGNETIC CASSETTE VAULT (SAVE / LOAD TAPES)', 'rear.vault.hint': 'INDEXED-DB PERSISTENT', 'rear.patch': '08 // MODULAR CV PATCH MATRIX (TAP TO ROUTE)', 'rear.patch.hint': 'REAL-TIME MODULATION', 'rear.timer': '09 // DUAL 12AX7 VACUUM STAGE & SLEEP TIMER', 'rear.timer.sub': 'AUTO CAPSTAN SHUTDOWN TIMER', 'rear.modem': '10 // ACOUSTIC FSK DATA MODEM & WEBMIDI DIN-5 PORT', 'rear.modem.sub': 'Transmit current patch as 1200-baud FSK data-over-sound chirp', 'rear.midi.sub': 'Plug in a hardware MIDI keyboard or controller to take over the faders', 'midi.enable': 'CLICK TO ENABLE MIDI', 'lcd.micdenied': 'MIC BLOCKED', 'stt.micdenied': 'MICROPHONE BLOCKED // Allow the microphone in this site\'s browser settings, then try again', 'rear.beam': 'BEAM FSK 📡', 'patch.1': '01 · ENVELOPE → LPF CUTOFF', 'patch.2': '02 · TAPE LFO → STEREO DRIFT', 'patch.3': '03 · SUB BASS → TUBE WARMTH', 'patch.4': '04 · VOICE/PAD → RAIN DUCKING', 'cas.load': 'LOAD ▲', 'cas.save': 'SAVE ●', 'cas.empty': 'EMPTY REEL', 'mob.pwr': '⚡ POWER', 'mob.demo': '🎵 DEMO', 'mob.rec': '🎙️ MIC REC', 'mob.rev': '◀ REV', 'mob.tab.mix': '🎚️ MIX / KNOBS', 'mob.tab.tape': '📼 TAPE / FX', 'mob.tab.keys': '🎹 KEYS / DECK', 'mob.tab.all': '🗂️ ALL',
+      'theme.ivory': 'Ivory', 'theme.graphite': 'Graphite', 'theme.braun': 'Braun White', 'theme.cobalt': 'Cobalt', 'theme.xray': 'Clear PCB (X-Ray)', 'btn.flip': 'REAR ↻', 'tip.3d': 'Switch to the orbitable 3D hardware view (X) — faders, knobs, chord and transport carry over', 'tip.2d': 'You are on the 2D panel', 'view.label': '2D / 3D view', 'resume': '▶ State carried over · tap anywhere to resume sound', 'btn.front': '◀ FRONT PANEL', 'tip.flip': 'Flip chassis 180° to Rear Cassette Vault & Modular Patchbay (Shortcut: Tab or tap corner screws)', 'stt.piano': '🎹 KEYS', 'tip.piano': 'Toggle touch-friendly 13-key chromatic synth ribbon', 'rear.title': 'MAGNETIC CASSETTE VAULT & MODULAR PATCH MATRIX', 'rear.vault': '07 // 6-SLOT MAGNETIC CASSETTE VAULT (SAVE / LOAD TAPES)', 'rear.vault.hint': 'INDEXED-DB PERSISTENT', 'rear.patch': '08 // MODULAR CV PATCH MATRIX (TAP TO ROUTE)', 'rear.patch.hint': 'REAL-TIME MODULATION', 'rear.timer': '09 // DUAL 12AX7 VACUUM STAGE & SLEEP TIMER', 'rear.timer.sub': 'AUTO CAPSTAN SHUTDOWN TIMER', 'rear.modem': '10 // ACOUSTIC FSK DATA MODEM & WEBMIDI DIN-5 PORT', 'rear.modem.sub': 'Transmit current patch as 1200-baud FSK data-over-sound chirp', 'rear.midi.sub': 'Plug in a hardware MIDI keyboard or controller to take over the faders', 'midi.enable': 'CLICK TO ENABLE MIDI', 'lcd.micdenied': 'MIC BLOCKED', 'stt.micdenied': 'MICROPHONE BLOCKED // Allow the microphone in this site\'s browser settings, then try again', 'rear.beam': 'BEAM FSK 📡', 'patch.1': '01 · ENVELOPE → LPF CUTOFF', 'patch.2': '02 · TAPE LFO → STEREO DRIFT', 'patch.3': '03 · SUB BASS → TUBE WARMTH', 'patch.4': '04 · VOICE/PAD → RAIN DUCKING', 'cas.load': 'LOAD ▲', 'cas.save': 'SAVE ●', 'cas.empty': 'EMPTY REEL', 'mob.pwr': '⚡ POWER', 'mob.demo': '🎵 DEMO', 'mob.rec': '🎙️ MIC REC', 'mob.rev': '◀ REV', 'mob.tab.mix': '🎚️ MIX / KNOBS', 'mob.tab.tape': '📼 TAPE / FX', 'mob.tab.keys': '🎹 KEYS / DECK', 'mob.tab.all': '🗂️ ALL',
     },
     ja: {
       'doc.title': 'TP-04 フィールド・コンソール',
@@ -2932,9 +2959,9 @@
       'cap.2': '<kbd>ドラッグ / ホイール</kbd> ノブとフェーダー',
       'cap.3': '<kbd>リールをドラッグ</kbd> 手でスクラブ',
       'cap.4': '<kbd>1–4</kbd> コード切替', 'cap.piano': '<kbd>A–K</kbd> シンセ鍵盤演奏（鍵盤を開くと W/E/T も）· <kbd>Z</kbd> 重ね録り取消',
-      'cap.5': '<kbd>T</kbd> テーマ　<kbd>L</kbd> 言語',
+      'cap.5': '<kbd>T</kbd> テーマ　<kbd>L</kbd> 言語　<kbd>X</kbd> 3D 表示',
       'group.source': '音源', 'src.load': 'ファイル読込', 'src.demo': 'デモテープ', 'src.micrec': 'マイク録音', 'src.micstop': '録音停止', 'src.overdub': '重ね録り', 'src.live': 'モニター', 'tip.micrec': 'マイクの音声を回転中の磁気テープへ直接録音（キー R）。録音後すぐにスクラブや変速が可能', 'tip.overdub': 'サウンド・オン・サウンド重ね録り：既存のテープループ上に新しい音声を85%減衰で重ねる', 'lcd.empty': '音声をリールへドロップ', 'group.stutter': 'ループ', 'group.iso': 'アイソレータ', 'iso.low': '低域', 'iso.mid': '中域', 'iso.high': '高域', 'rec.idle': 'WAV 録音', 'rec.active': '停止・保存', 'rec.video': '動画カード 🎬', 'rec.vactive': '生成中...', 'stt.undo': '元に戻す ↩', 'stt.share': 'レシピ 🔗', 'stt.shared': 'リンク複製済!', 'tip.recvideo': 'リール回転と音声を含む8秒のアニメーション動画カードを生成', 'tip.undo': '直前の重ね録りを元に戻す（キー Z）', 'tip.share': '現在のノブやフェーダー状態の共有リンクを生成', 'tip.load': 'MP3/WAV/FLAC をテープリールに装填', 'tip.demo': '内蔵 Lo-Fi ドラム＆エレピ・ループを装填', 'tip.live': 'マイク／外部音声を入力してリアルタイム処理', 'tip.drop': '音声ファイルを上部リールへ直接ドロップ', 'tip.stutter': '押している間（Q/W/E）BPM同期スタッター', 'tip.rec': 'マスター出力を録音してステレオ WAV 保存', 'lang.label': '表示言語', 'theme.label': '筐体テーマ',
-      'theme.ivory': 'アイボリー', 'theme.graphite': 'グラファイト', 'theme.braun': 'ブラウン・ホワイト', 'theme.cobalt': 'コバルト', 'theme.xray': 'スケルトン基板 (PCB)', 'btn.flip': '背面 ↻', 'tip.3d': '回転できる 3D 実機版を開く', 'btn.front': '◀ 正面へ戻る', 'tip.flip': '筐体を180°反転して背面カセット保管庫＆パッチベイを表示（Tabキー）', 'stt.piano': '🎹 鍵盤', 'tip.piano': 'タッチ対応13鍵シンセリボンを表示', 'rear.title': '背面カセット保管庫＆モジュラー・パッチマトリクス', 'rear.vault': '07 // 6スロット・カセット保管庫（保存・装填）', 'rear.vault.hint': '自動永続化', 'rear.patch': '08 // モジュラー・パッチマトリクス', 'rear.patch.hint': 'リアルタイム変調', 'rear.timer': '09 // 12AX7 真空管ステージ＆スリープタイマー', 'rear.timer.sub': '自動停止ポモドーロ・タイマー', 'rear.modem': '10 // 音響FSKモデム＆WebMIDI DIN-5ポート', 'rear.modem.sub': '現在のパッチを1200bps音響信号として送信', 'rear.midi.sub': 'MIDI キーボードやコントローラーを接続するとフェーダーを操作できます', 'midi.enable': 'クリックで MIDI 有効化', 'lcd.micdenied': 'マイク拒否', 'stt.micdenied': 'マイクが拒否されました // ブラウザのサイト設定でマイクを許可してから再試行してください', 'rear.beam': '音響送信 📡', 'patch.1': '01 · エンベロープ → LPF遮断', 'patch.2': '02 · テープLFO → ステレオ揺らぎ', 'patch.3': '03 · サブ低音 → 真空管サチュレーション', 'patch.4': '04 · パッド音声 → 雨音ダッキング', 'cas.load': '装填 ▲', 'cas.save': '保存 ●', 'cas.empty': '空リール', 'mob.pwr': '⚡ 電源', 'mob.demo': '🎵 デモ', 'mob.rec': '🎙️ 録音', 'mob.rev': '◀ 逆再生', 'mob.tab.mix': '🎚️ ミキサー', 'mob.tab.tape': '📼 テープ/FX', 'mob.tab.keys': '🎹 鍵盤/デッキ', 'mob.tab.all': '🗂️ 全体',
+      'theme.ivory': 'アイボリー', 'theme.graphite': 'グラファイト', 'theme.braun': 'ブラウン・ホワイト', 'theme.cobalt': 'コバルト', 'theme.xray': 'スケルトン基板 (PCB)', 'btn.flip': '背面 ↻', 'tip.3d': '回転できる 3D 実機版に切り替え（X キー・フェーダー、ノブ、コード、走行状態を引き継ぎ）', 'tip.2d': '現在は 2D パネル', 'view.label': '2D / 3D 表示切替', 'resume': '▶ 前の状態を引き継ぎました · どこかをタップして音を再開', 'btn.front': '◀ 正面へ戻る', 'tip.flip': '筐体を180°反転して背面カセット保管庫＆パッチベイを表示（Tabキー）', 'stt.piano': '🎹 鍵盤', 'tip.piano': 'タッチ対応13鍵シンセリボンを表示', 'rear.title': '背面カセット保管庫＆モジュラー・パッチマトリクス', 'rear.vault': '07 // 6スロット・カセット保管庫（保存・装填）', 'rear.vault.hint': '自動永続化', 'rear.patch': '08 // モジュラー・パッチマトリクス', 'rear.patch.hint': 'リアルタイム変調', 'rear.timer': '09 // 12AX7 真空管ステージ＆スリープタイマー', 'rear.timer.sub': '自動停止ポモドーロ・タイマー', 'rear.modem': '10 // 音響FSKモデム＆WebMIDI DIN-5ポート', 'rear.modem.sub': '現在のパッチを1200bps音響信号として送信', 'rear.midi.sub': 'MIDI キーボードやコントローラーを接続するとフェーダーを操作できます', 'midi.enable': 'クリックで MIDI 有効化', 'lcd.micdenied': 'マイク拒否', 'stt.micdenied': 'マイクが拒否されました // ブラウザのサイト設定でマイクを許可してから再試行してください', 'rear.beam': '音響送信 📡', 'patch.1': '01 · エンベロープ → LPF遮断', 'patch.2': '02 · テープLFO → ステレオ揺らぎ', 'patch.3': '03 · サブ低音 → 真空管サチュレーション', 'patch.4': '04 · パッド音声 → 雨音ダッキング', 'cas.load': '装填 ▲', 'cas.save': '保存 ●', 'cas.empty': '空リール', 'mob.pwr': '⚡ 電源', 'mob.demo': '🎵 デモ', 'mob.rec': '🎙️ 録音', 'mob.rev': '◀ 逆再生', 'mob.tab.mix': '🎚️ ミキサー', 'mob.tab.tape': '📼 テープ/FX', 'mob.tab.keys': '🎹 鍵盤/デッキ', 'mob.tab.all': '🗂️ 全体',
     },
   };
   const LANGS = ['zh', 'en', 'ja'];
@@ -3769,6 +3796,8 @@
       micTapeRecBtn.click();
     } else if (e.code === 'KeyL' && !e.metaKey && !e.ctrlKey && !e.altKey) {
       setLanguage(LANGS[(LANGS.indexOf(currentLang) + 1) % LANGS.length], true);
+    } else if (e.code === 'KeyX' && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      switchView('3d');
     } else if (!e.repeat && (e.code === 'KeyQ' || e.code === 'KeyW' || e.code === 'KeyE')) {
       const divMap = { KeyQ: 2, KeyW: 4, KeyE: 8 };
       const div = divMap[e.code];
@@ -5048,10 +5077,22 @@
   }
 
   flipChassisBtn.addEventListener('click', () => toggleChassisFlip());
-  document.getElementById('open3dBtn').addEventListener('click', () => {
+  // The 2D and 3D pages share this sessionStorage handoff so a switch keeps the mix.
+  function switchView(to) {
+    try {
+      sessionStorage.setItem('fc.handoff', JSON.stringify({
+        to, ts: Date.now(),
+        faders: CHANNELS.map(ch => ch.target),
+        active: CHANNELS.map(ch => ch.active),
+        knobs: KNOBS.map(kb => kb.target),
+        chord: currentChordIdx,
+        powered, reversed: tapeReversed,
+      }));
+    } catch (_) {}
     const q = new URLSearchParams({ lang: currentLang, theme: document.documentElement.dataset.theme || 'ivory' });
-    location.href = `3d.html?${q}`;
-  });
+    location.href = `${to === '3d' ? '3d.html' : 'index.html'}?${q}`;
+  }
+  document.getElementById('open3dBtn').addEventListener('click', () => switchView('3d'));
   flipBackToFrontBtn.addEventListener('click', () => toggleChassisFlip(false));
   // Corner hex screws also act as physical latches to flip the chassis!
   document.querySelectorAll('.screw').forEach(sc => {
@@ -5477,6 +5518,56 @@
   const guessedLang = nav.startsWith('zh') ? 'zh' : nav.startsWith('ja') ? 'ja' : 'en';
   setTheme(params.get('theme') || saved.theme || 'ivory', false);
   setLanguage(params.get('lang') || saved.lang || guessedLang, false);
+
+  function readViewHandoff(page) {
+    try {
+      const raw = sessionStorage.getItem('fc.handoff');
+      sessionStorage.removeItem('fc.handoff');
+      const h = raw ? JSON.parse(raw) : null;
+      return h && h.to === page && Date.now() - h.ts < 120000 ? h : null;
+    } catch (_) { return null; }
+  }
+  // Browsers only start audio from a gesture, so a carried-over running deck waits for one.
+  function showResumeChip() {
+    if (actx && actx.state === 'running') return;
+    const chip = document.createElement('button');
+    chip.id = 'resumeChip';
+    chip.textContent = t('resume');
+    document.body.appendChild(chip);
+    const resume = () => {
+      if (actx && actx.state !== 'running') actx.resume();
+      chip.remove();
+      window.removeEventListener('pointerdown', resume, true);
+      window.removeEventListener('keydown', resume, true);
+    };
+    window.addEventListener('pointerdown', resume, true);
+    window.addEventListener('keydown', resume, true);
+  }
+  function applyViewHandoff(h) {
+    const num = (v, lo, hi) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null);
+    CHANNELS.forEach((ch, i) => {
+      const v = num(h.faders?.[i], 0, 1);
+      if (v !== null) { ch.target = ch.pos = v; ch.vel = 0; }
+      if (typeof h.active?.[i] === 'boolean') {
+        ch.active = h.active[i];
+        faderEls[ch.id].btn.classList.toggle('active', ch.active);
+        faderEls[ch.id].btn.querySelector('.mute-label').textContent = t(ch.active ? 'ch.on' : 'ch.mute');
+      }
+    });
+    KNOBS.forEach((kb, i) => {
+      const v = num(h.knobs?.[i], kb.min, kb.max);
+      if (v !== null) { kb.target = kb.pos = v; kb.vel = 0; }
+    });
+    if (Number.isInteger(h.chord) && CHORDS[h.chord]) {
+      currentChordIdx = h.chord;
+      document.querySelectorAll('#chordBank .bank-btn').forEach((b, i) => b.classList.toggle('active', i === h.chord));
+    }
+    if (h.powered) togglePower(true);
+    if (h.reversed) toggleReverse(true);
+    if (h.powered) showResumeChip();
+  }
+  const viewHandoff = readViewHandoff('2d');
+  if (viewHandoff) applyViewHandoff(viewHandoff);
 
   // Apply URL Sound Patch Hash if loaded (e.g. #patch=...)
   if (window.location.hash) {
