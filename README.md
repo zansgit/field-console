@@ -10,6 +10,7 @@
 ## 🎛️ 在线体验 (Live Demo)
 
 - **GitHub Pages**: [https://zansgit.github.io/field-console/](https://zansgit.github.io/field-console/)
+- **3D 实体版**: [`3d.html`](https://zansgit.github.io/field-console/3d.html)（Three.js 实时渲染，可环绕查看、直接拖动推子与旋钮；需 WebGL）
 - **无需安装任何依赖**，现代浏览器（Chrome / Safari / Edge / Firefox）打开即玩。
 - **推荐佩戴耳机**以体验 3ms 微动脉冲音效与双向磁带搓碟。
 
@@ -53,6 +54,11 @@
   - **钴蓝工作室 (Cobalt Studio)**：深海蓝铝壳 + 信号黄铭牌
   - 面板支持 **中 / EN / 日** 三国丝印一键无缝热切换（快捷键 `L` 换语言、`T` 换主题）。
 
+- **7. 3D 实体版 (`3d.html`)**
+  - 同一套声学引擎渲染为可 360° 环绕的实体控制台：铝合金磁带盘、带阻尼的推子与旋钮、可按下的背光按键、实时 CRT 与 VU 表。
+  - 拖动空白处旋转视角、滚轮缩放、右键平移；悬停在推子或旋钮上时滚轮改为微调数值，双击复位。
+  - 支持 X-Ray 透视主题（看到内部电路板与电子管），`C` 键复位视角，右上角可随时返回 2D 版。
+
 ---
 
 ## ⌨️ 快捷键 (Keyboard Shortcuts)
@@ -62,10 +68,11 @@
 | `Space` | 点击启动/停止走带；长按触发飞轮摩擦刹车 (Tape Brake) |
 | `1` ~ `4` | 切换合成器和弦色彩 (I Fmaj9 / II Dm11 / III Asus4 / IV Cadd9) |
 | `Q` / `W` / `E` | 按住触发 1/2 · 1/4 · 1/8 拍 BPM 节拍切片 (Stutter Roll) |
+| `A`–`K` 一排 | 打开 KEYS 抽屉后可弹奏合成器琴键（此时 `W` / `E` / `T` 作为黑键） |
 | `T` | 循环切换 4 套机壳主题 (Ivory / Graphite / Braun / Cobalt) |
 | `L` | 循环切换 3 国面板丝印语言 (中文 / English / 日本語) |
 | 拖拽磁带盘 | 鼠标直接按住上方旋转铝合金盘进行正反倒带打碟 |
-| 滚轮 / 拖拽 | 拧动带阻尼金属旋钮与推子 |
+| 滚轮 / 拖拽 | 拧动带阻尼金属旋钮与推子（页面可滚动时，需先点按控件再用滚轮，避免滚动页面时误调） |
 
 ---
 
@@ -81,7 +88,7 @@ python3 -m http.server 8080
 npx serve .
 ```
 
-打开浏览器访问 `http://localhost:8080` 即可开始把玩。
+打开浏览器访问 `http://localhost:8080` 即可开始把玩，3D 版位于 `http://localhost:8080/3d.html`。
 
 ---
 
