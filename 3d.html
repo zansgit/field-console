@@ -137,7 +137,9 @@
     padding: 4px 7px;
     border-radius: 5px;
     white-space: nowrap;
-    transform: translate(14px, 14px);
+    max-width: calc(100vw - 16px);
+    overflow: hidden;
+    text-overflow: ellipsis;
     opacity: 0;
     transition: opacity 0.12s;
   }
@@ -1279,6 +1281,7 @@ const faderValueAtZ = z => Math.max(0, Math.min(1, 1 - (z - FADER_TOP) / FADER_T
 let drag = null;
 let hoverCtl = null;
 const tooltip = document.getElementById('tooltip');
+let tooltipTimer = 0;
 
 function setFader(ch, v) {
   ch.target = Math.max(0, Math.min(1, v));
@@ -1386,9 +1389,15 @@ function showTooltip(ctl, e) {
   else if (ctl.type === 'reel') text = t('tipReel');
   else if (ctl.type === 'key') text = keyById[ctl.id].def.label();
   tooltip.textContent = text;
-  tooltip.style.left = `${e.clientX}px`;
-  tooltip.style.top = `${e.clientY}px`;
+  const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + w > innerWidth - 8) x = Math.max(8, e.clientX - 14 - w);
+  if (y + h > innerHeight - 8) y = Math.max(8, e.clientY - 14 - h);
+  tooltip.style.left = `${x}px`;
+  tooltip.style.top = `${y}px`;
   tooltip.classList.add('show');
+  clearTimeout(tooltipTimer);
+  tooltipTimer = setTimeout(() => { if (!drag) tooltip.classList.remove('show'); }, 1800);
 }
 
 // =========================================================================
