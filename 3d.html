@@ -108,6 +108,27 @@
   .hud button:hover, .hud a.btn:hover { border-color: var(--accent); }
   .hud button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   .hud button:focus-visible, .hud a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #viewSeg .btn, #viewSeg button { min-width: 34px; }
+  #view3dBtn { cursor: default; }
+  #resumeChip {
+    position: fixed;
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    z-index: 4;
+    max-width: calc(100vw - 24px);
+    height: auto;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #121315;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+  }
   .swatch { padding: 0 !important; width: 26px; }
   .swatch i { width: 12px; height: 12px; border-radius: 50%; background: var(--sw); box-shadow: 0 0 0 1px rgba(255,255,255,0.35); }
   .swatch[aria-pressed="true"] i { box-shadow: 0 0 0 2px #121315, 0 0 0 3.5px var(--accent); }
@@ -209,7 +230,10 @@
     <button class="swatch" data-theme="xray"><i style="--sw: linear-gradient(135deg, #2f7a55 50%, #ffd147 50%)"></i></button>
   </div>
   <button id="resetViewBtn" data-i18n="reset"></button>
-  <a class="btn" id="back2dBtn" href="index.html" data-i18n="back"></a>
+  <div class="seg" id="viewSeg" role="group">
+    <a class="btn" id="back2dBtn" href="index.html">2D</a>
+    <button aria-pressed="true" id="view3dBtn">3D</button>
+  </div>
 </div>
 
 <div class="hud hud-hints" id="hints"></div>
@@ -251,8 +275,8 @@ const I18N = {
     scene: '场景', scenes: ['夜间实验室', '铁皮屋暴雨', '老旧磁带'], on: '开', mute: '静音',
     wave: '波形', fft: '频谱', xy: 'XY 李萨如', deck: '走带', chord: '和弦', sceneGroup: '场景',
     standby: '待机', locked: '伺服锁定 · 120Hz', speed: '带速', lpf: '低通',
-    reset: '视角复位', back: '2D 版',
-    hints: ['<b>拖动空白</b> 旋转 · <b>滚轮</b> 缩放 · <b>右键</b> 平移', '<b>拖推子 / 旋钮</b> 调节，悬停滚轮微调，双击复位', '<b>拖磁带盘</b> 搓带', '<b>空格</b> 启动/刹车 · <b>V</b> 倒放 · <b>D</b> 示范带 · <b>1–4</b> 和弦 · <b>T</b> 主题 · <b>L</b> 语言 · <b>C</b> 复位视角'],
+    reset: '视角复位', back: '切换到 2D 面板（快捷键 X，状态会保留）', here: '当前为 3D 实体版', resume: '▶ 已带入上次状态 · 点击任意处继续出声',
+    hints: ['<b>拖动空白</b> 旋转 · <b>滚轮</b> 缩放 · <b>右键</b> 平移', '<b>拖推子 / 旋钮</b> 调节，悬停滚轮微调，双击复位', '<b>拖磁带盘</b> 搓带', '<b>空格</b> 启动/刹车 · <b>V</b> 倒放 · <b>D</b> 示范带 · <b>1–4</b> 和弦 · <b>T</b> 主题 · <b>L</b> 语言 · <b>C</b> 复位视角 · <b>X</b> 切换 2D'],
     tipReel: '按住停转，左右拖动搓带', tipFader: '拖动调节 · 双击复位', tipKnob: '上下拖动调节 · 双击复位',
     loading: '正在装配 3D 机壳…', start: '点击「启动控制台」开始'
   },
@@ -267,8 +291,8 @@ const I18N = {
     scene: 'SCENE', scenes: ['NIGHT LAB', 'TIN STORM', 'WORN TAPE'], on: 'ON', mute: 'MUTE',
     wave: 'WAVE', fft: 'SPECTRUM', xy: 'XY LISSAJOUS', deck: 'DECK', chord: 'CHORD', sceneGroup: 'SCENE',
     standby: 'STANDBY', locked: 'SERVO LOCKED · 120Hz', speed: 'SPEED', lpf: 'LPF',
-    reset: 'RESET VIEW', back: '2D',
-    hints: ['<b>Drag empty space</b> orbit · <b>Wheel</b> zoom · <b>Right-drag</b> pan', '<b>Drag faders / knobs</b>, wheel while hovering, double-click to reset', '<b>Drag reels</b> to scrub', '<b>Space</b> engage/brake · <b>V</b> reverse · <b>D</b> demo · <b>1–4</b> chord · <b>T</b> theme · <b>L</b> language · <b>C</b> camera'],
+    reset: 'RESET VIEW', back: 'Switch to the 2D panel (X) — state carries over', here: 'You are in the 3D view', resume: '▶ State carried over · tap anywhere to resume sound',
+    hints: ['<b>Drag empty space</b> orbit · <b>Wheel</b> zoom · <b>Right-drag</b> pan', '<b>Drag faders / knobs</b>, wheel while hovering, double-click to reset', '<b>Drag reels</b> to scrub', '<b>Space</b> engage/brake · <b>V</b> reverse · <b>D</b> demo · <b>1–4</b> chord · <b>T</b> theme · <b>L</b> language · <b>C</b> camera · <b>X</b> 2D view'],
     tipReel: 'Hold to stop, drag sideways to scrub', tipFader: 'Drag to set · double-click to reset', tipKnob: 'Drag up/down · double-click to reset',
     loading: 'ASSEMBLING 3D CHASSIS…', start: 'Press ENGAGE CONSOLE to start'
   },
@@ -283,8 +307,8 @@ const I18N = {
     scene: 'シーン', scenes: ['夜のラボ', 'トタン屋根の嵐', '劣化テープ'], on: 'オン', mute: 'ミュート',
     wave: '波形', fft: 'スペクトル', xy: 'XY リサジュー', deck: 'デッキ', chord: 'コード', sceneGroup: 'シーン',
     standby: '待機', locked: 'サーボ同期 · 120Hz', speed: '速度', lpf: 'LPF',
-    reset: '視点リセット', back: '2D 版',
-    hints: ['<b>空白をドラッグ</b> 回転 · <b>ホイール</b> ズーム · <b>右ドラッグ</b> 移動', '<b>フェーダー / ノブをドラッグ</b>、ホバー中ホイールで微調整、ダブルクリックで戻す', '<b>リールをドラッグ</b> スクラブ', '<b>Space</b> 起動/ブレーキ · <b>V</b> 逆再生 · <b>D</b> デモ · <b>1–4</b> コード · <b>T</b> テーマ · <b>L</b> 言語 · <b>C</b> 視点'],
+    reset: '視点リセット', back: '2D パネルに切り替え（X キー・状態を引き継ぎ）', here: '現在は 3D 実機版', resume: '▶ 前の状態を引き継ぎました · どこかをタップして音を再開',
+    hints: ['<b>空白をドラッグ</b> 回転 · <b>ホイール</b> ズーム · <b>右ドラッグ</b> 移動', '<b>フェーダー / ノブをドラッグ</b>、ホバー中ホイールで微調整、ダブルクリックで戻す', '<b>リールをドラッグ</b> スクラブ', '<b>Space</b> 起動/ブレーキ · <b>V</b> 逆再生 · <b>D</b> デモ · <b>1–4</b> コード · <b>T</b> テーマ · <b>L</b> 言語 · <b>C</b> 視点 · <b>X</b> 2D 表示'],
     tipReel: '押さえて停止、左右ドラッグでスクラブ', tipFader: 'ドラッグで調整 · ダブルクリックで戻す', tipKnob: '上下ドラッグ · ダブルクリックで戻す',
     loading: '3D 筐体を組み立て中…', start: '「コンソール起動」で開始'
   }
@@ -1417,6 +1441,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.code === 'KeyT') setTheme(THEME_ORDER[(THEME_ORDER.indexOf(themeName) + 1) % THEME_ORDER.length]);
   else if (e.code === 'KeyL') setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
   else if (e.code === 'KeyC') resetView();
+  else if (e.code === 'KeyX') switchView('2d');
 });
 window.addEventListener('keyup', (e) => {
   if (e.code === 'Space') { keyById.brake.held = false; releaseKey('brake'); }
@@ -1440,6 +1465,8 @@ function applyI18nDom() {
   document.getElementById('hints').innerHTML = t('hints').map(h => `<span>${h}</span>`).join('');
   document.querySelectorAll('#langSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.getElementById('back2dBtn').href = `index.html?lang=${lang}&theme=${themeName}`;
+  document.getElementById('back2dBtn').title = t('back');
+  document.getElementById('view3dBtn').title = t('here');
 }
 function setLang(l) {
   lang = l;
@@ -1617,6 +1644,67 @@ window.addEventListener('resize', () => {
   controls.maxDistance = Math.max(45, homeDistance() * 1.4);
 });
 
+// The 2D and 3D pages share this sessionStorage handoff so a switch keeps the mix.
+function switchView(to) {
+  try {
+    sessionStorage.setItem('fc.handoff', JSON.stringify({
+      to, ts: Date.now(),
+      faders: CHANNELS.map(ch => ch.target),
+      active: CHANNELS.map(ch => ch.active),
+      knobs: KNOBS.map(kb => kb.target),
+      chord: S.chord,
+      powered: S.powered, reversed: S.reversed,
+    }));
+  } catch (_) {}
+  location.href = `${to === '2d' ? 'index.html' : '3d.html'}?lang=${lang}&theme=${themeName}`;
+}
+document.getElementById('back2dBtn').addEventListener('click', (e) => {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  switchView('2d');
+});
+
+function readViewHandoff(page) {
+  try {
+    const raw = sessionStorage.getItem('fc.handoff');
+    sessionStorage.removeItem('fc.handoff');
+    const h = raw ? JSON.parse(raw) : null;
+    return h && h.to === page && Date.now() - h.ts < 120000 ? h : null;
+  } catch (_) { return null; }
+}
+// Browsers only start audio from a gesture, so a carried-over running deck waits for one.
+function showResumeChip() {
+  if (AE.ctx && AE.ctx.state === 'running') return;
+  const chip = document.createElement('button');
+  chip.id = 'resumeChip';
+  chip.className = 'hud';
+  chip.textContent = t('resume');
+  document.body.appendChild(chip);
+  const resume = () => {
+    if (AE.ctx && AE.ctx.state !== 'running') AE.ctx.resume();
+    chip.remove();
+    window.removeEventListener('pointerdown', resume, true);
+    window.removeEventListener('keydown', resume, true);
+  };
+  window.addEventListener('pointerdown', resume, true);
+  window.addEventListener('keydown', resume, true);
+}
+function applyViewHandoff(h) {
+  const num = (v, lo, hi) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null);
+  CHANNELS.forEach((ch, i) => {
+    const v = num(h.faders?.[i], 0, 1);
+    if (v !== null) { ch.target = ch.pos = v; ch.vel = 0; }
+    if (typeof h.active?.[i] === 'boolean') ch.active = h.active[i];
+  });
+  KNOBS.forEach((kb, i) => {
+    const v = num(h.knobs?.[i], kb.min, kb.max);
+    if (v !== null) { kb.target = kb.pos = v; kb.vel = 0; }
+  });
+  if (Number.isInteger(h.chord) && CHORDS[h.chord]) S.chord = h.chord;
+  S.reversed = !!h.reversed;
+  if (h.powered) { setPower(true); showResumeChip(); }
+}
+
 // Expose a small handle for automated smoke tests.
 window.__fc3d = { S, CHANNELS, KNOBS, pressKey, releaseKey, setTheme, setLang, camera, controls, keys: keyById, AE };
 
@@ -1624,6 +1712,8 @@ document.getElementById('overlayText').textContent = t('loading');
 applyI18nDom();
 setTheme(themeName);
 headLabel.update('head');
+const viewHandoff = readViewHandoff('3d');
+if (viewHandoff) applyViewHandoff(viewHandoff);
 
 // Intro: swing in from the side, then settle on the home view.
 camera.position.set(-15, 8, 16);
